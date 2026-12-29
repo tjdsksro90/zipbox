@@ -1,0 +1,17 @@
+# 의존성 및 빌드 산출물
+node_modules/
+dist/
+build/
+
+# 환경 변수 및 비밀 정보
+.env
+.env.*
+!.env.example
+
+# 로컬 설정
+.claude/settings.local.json
+
+# 로그 및 OS 파일
+*.log
+.DS_Store
+Thumbs.db
