@@ -22,3 +22,6 @@ dist-ssr/
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# 사진 원본 (축소본은 design/mockups에 있음)
+design/photos/
