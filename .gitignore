@@ -25,3 +25,7 @@ dist-ssr/
 
 # 사진 원본 (축소본은 design/mockups에 있음)
 design/photos/
+
+# impeccable 스킬 (npx impeccable install로 다시 설치)
+.claude/agents/impeccable-*.md
+.claude/skills/impeccable/
