@@ -1,32 +1,25 @@
-# React + TypeScript + Vite
+# zipbox
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+농산물 쇼핑몰 포트폴리오. 결제는 토스페이먼츠 테스트 결제만 사용하며 실제 돈은 오가지 않는다.
 
-Currently, two official plugins are available:
+## 실행
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. `npm install`
+2. `.env.example`을 `.env`로 복사하고, [토스페이먼츠 개발자센터](https://developers.tosspayments.com)의 **API 개별 연동 키**(테스트)를 넣는다.
+3. `npm run dev` 후 http://localhost:5173 접속
 
-## React Compiler
+화면(Vite)과 승인 API(Hono, 8787 포트)가 함께 실행된다. 키가 `test_`로 시작하지 않으면 실행되지 않는다.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 확인
 
-## Expanding the Oxlint configuration
+`npm run build`, `npm run lint`, `npm test`
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## 구조
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+src/       React 화면
+server/    Hono API (결제 승인)
+shared/    상품 데이터, 금액 계산, 입력 검증
+docs/      설계서
+design/    시안
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
